@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ka" data-theme="light">
+<head>
+<link rel="stylesheet" href="style.css" />
+<script src="app.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProTender.ge — სერვისების მარკეტპლეისი და B2B მიკრო-ტენდერები</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ზედა სანავიგაციო პანელი (Navbar) -->
+  <header class="glass-header sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- ლოგო -->
+      <div class="flex items-center gap-6">
+        <button onclick="app.switchView('marketplace')" class="flex items-center gap-2.5 text-left group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow-md group-hover:scale-105 transition-transform">
+            P
+          </div>
+          <div>
+            <span class="font-extrabold text-lg tracking-tight block leading-none">ProTender<span class="text-blue-600">.ge</span></span>
+            <span class="text-[11px] text-muted font-medium">B2B &amp; IT მარკეტპლეისი</span>
+          </div>
+        </button>
+
+        <!-- მთავარი მენიუ -->
+        <nav class="hidden md:flex items-center gap-1">
+          <button onclick="app.switchView('marketplace')" data-view="marketplace" class="nav-tab active px-3.5 py-2 rounded-lg text-sm font-semibold transition">
+            მარკეტპლეისი
+          </button>
+          <button onclick="app.switchView('dashboard')" data-view="dashboard" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-semibold transition">
+            📊 კაბინეტი &amp; Escrow
+          </button>
+          <button onclick="app.switchView('wallet')" data-view="wallet" class="nav-tab px-3.5 py-2 rounded-lg text-sm font-semibold transition">
+            💳 საფულე / გადახდები
+          </button>
+        </nav>
+      </div>
+
+      <!-- მარჯვენა მოქმედებები -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button onclick="app.toggleTheme()" title="თემის შეცვლა" class="theme-btn w-9 h-9 rounded-xl flex items-center justify-center text-base transition">
+          <span id="theme-icon">🌙</span>
+        </button>
+
+        <button onclick="app.openModal('modal-sos')" class="sos-pulse-btn px-3 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm transition">
+          <span>🔥</span>
+          <span class="hidden sm:inline">SOS დახმარება</span>
+        </button>
+
+        <button onclick="app.handleProtectedAction(() => app.openModal('modal-post'))" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5">
+          <span>+</span>
+          <span>განცხადება</span>
+        </button>
+
+        <div id="auth-area"></div>
+      </div>
+    </div>
+
+    <!-- მობილური ნავიგაცია -->
+    <div class="md:hidden flex border-t border-custom px-2 py-1.5 gap-1 overflow-x-auto">
+      <button onclick="app.switchView('marketplace')" data-view="marketplace" class="nav-tab active flex-1 py-1.5 rounded-lg text-xs font-semibold text-center">მარკეტპლეისი</button>
+      <button onclick="app.switchView('dashboard')" data-view="dashboard" class="nav-tab flex-1 py-1.5 rounded-lg text-xs font-semibold text-center">📊 Escrow</button>
+      <button onclick="app.switchView('wallet')" data-view="wallet" class="nav-tab flex-1 py-1.5 rounded-lg text-xs font-semibold text-center">💳 საფულე</button>
+    </div>
+  </header>
+
+  <!-- ==================== 1. მარკეტპლეისის ხედი ==================== -->
+  <main id="view-marketplace" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Hero ბანერი -->
+    <section class="hero-card rounded-2xl p-6 sm:p-8 mb-6 relative overflow-hidden">
+      <div class="max-w-3xl relative z-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/15 text-blue-500 text-xs font-bold mb-3">
+          <span>🛡️ დაცული Escrow ანგარიშსწორება</span>
+          <span>•</span>
+          <span>✨ AI ტენდერ-კონსტრუქტორი</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
+          იპოვე ვერიფიცირებული IT სპეციალისტი ან გამოაცხადე B2B ტენდერი
+        </h1>
+        <p class="text-sm sm:text-base text-muted mb-5">
+          ერთი პლატფორმა როგორც სწრაფი საოფისე დავალებებისთვის (Office, 1C, ქსელის გამართვა), ისე კომპლექსური საპროექტო ტენდერებისთვის.
+        </p>
+
+        <!-- Dual-Track გადამრთველი -->
+        <div class="inline-flex p-1 rounded-xl surface-muted border border-custom gap-1">
+          <button onclick="app.setTypeFilter('all')" data-type="all" class="type-btn active px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition">
+            ყველა (6)
+          </button>
+          <button onclick="app.setTypeFilter('task')" data-type="task" class="type-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition">
+            ⚡ სწრაფი დავალებები
+          </button>
+          <button onclick="app.setTypeFilter('tender')" data-type="tender" class="type-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition">
+            📋 B2B ტენდერები
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- კატეგორიების ზოლი -->
+    <div id="category-pills" class="flex items-center gap-2 overflow-x-auto pb-3 mb-5 no-scrollbar"></div>
+
+    <!-- ფილტრები + განცხადებების ბადე -->
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+      <!-- მარცხენა ფილტრების პანელი -->
+      <aside class="lg:col-span-1">
+        <div class="surface-card rounded-2xl p-5 border border-custom sticky top-24 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-bold text-base">ფილტრები</h2>
+            <button onclick="app.resetFilters()" class="text-xs text-blue-600 hover:underline font-semibold">გასუფთავება</button>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-muted mb-1.5">ძებნა საკვანძო სიტყვით</label>
+            <input id="search-input" oninput="app.applyFilters()" type="text" placeholder="მაგ: MikroTik, Office, კამერა..." class="input-field w-full px-3.5 py-2 rounded-xl text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-muted mb-1.5">ქალაქი</label>
+            <select id="filter-city" onchange="app.applyFilters()" class="input-field w-full px-3.5 py-2 rounded-xl text-sm">
+              <option value="all">ყველა ქალაქი</option>
+              <option value="თბილისი">თბილისი</option>
+              <option value="ბათუმი">ბათუმი</option>
+              <option value="ქუთაისი">ქუთაისი</option>
+              <option value="დისტანციური">დისტანციური (Remote)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-muted mb-1.5">მაქსიმალური ბიუჯეტი (₾)</label>
+            <input id="filter-budget" oninput="app.applyFilters()" type="number" placeholder="მაგ: 1500" class="input-field w-full px-3.5 py-2 rounded-xl text-sm" />
+          </div>
+
+          <div class="pt-2 border-t border-custom space-y-2.5">
+            <label class="flex items-center gap-2.5 cursor-pointer text-sm">
+              <input id="filter-escrow" onchange="app.applyFilters()" type="checkbox" class="w-4 h-4 rounded text-blue-600" />
+              <span>🛡️ მხოლოდ Escrow დაცვით</span>
+            </label>
+            <label class="flex items-center gap-2.5 cursor-pointer text-sm">
+              <input id="filter-video" onchange="app.applyFilters()" type="checkbox" class="w-4 h-4 rounded text-blue-600" />
+              <span>📹 Live ვიდეო-დიაგნოსტიკით</span>
+            </label>
+          </div>
+        </div>
+      </aside>
+
+      <!-- მთავარი სია -->
+      <section class="lg:col-span-3">
+        <div class="flex items-center justify-between mb-4">
+          <p class="text-sm text-muted font-medium">ნაპოვნია <span id="jobs-count" class="font-bold text-main">0</span> განცხადება</p>
+          <button onclick="app.resetDemoData()" class="text-xs text-muted hover:text-blue-600 underline">
+            ↻ დემო მონაცემების განახლება
+          </button>
+        </div>
+
+        <div id="jobs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== 2. პირადი კაბინეტი & ESCROW ==================== -->
+  <section id="view-dashboard" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <h1 class="text-2xl font-extrabold">პირადი კაბინეტი და Escrow მონიტორინგი</h1>
+        <p class="text-sm text-muted">აკონტროლეთ დარეზერვებული თანხები, შესრულების ეტაპები და გაგზავნილი შეთავაზებები</p>
+      </div>
+    </div>
+
+    <!-- 4-ეტაპიანი ინტერაქტიული Escrow ტრეკერი -->
+    <div class="surface-card rounded-2xl p-6 border border-custom">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+        <div>
+          <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-500 text-xs font-bold">აქტიური Escrow კონტრაქტი #ESC-2049</span>
+          <h2 class="text-lg font-extrabold mt-1.5">ოფისის სტრუქტურული ქსელის (Cat6) და MikroTik როუტერის მონტაჟი</h2>
+        </div>
+        <div class="text-right">
+          <div class="text-xs text-muted">დარეზერვებული თანხა</div>
+          <div class="text-xl font-extrabold text-emerald-500">1,450.00 ₾</div>
+        </div>
+      </div>
+
+      <div id="escrow-tracker-container"></div>
+    </div>
+
+    <!-- მომხმარებლის განცხადებები და შეთავაზებები -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="surface-card rounded-2xl p-6 border border-custom">
+        <h3 class="font-extrabold text-base mb-4">📌 ჩემი გამოქვეყნებული განცხადებები</h3>
+        <div id="my-jobs-list" class="space-y-3"></div>
+      </div>
+      <div class="surface-card rounded-2xl p-6 border border-custom">
+        <h3 class="font-extrabold text-base mb-4">📨 გაგზავნილი შეთავაზებები (Bids)</h3>
+        <div id="my-proposals-list" class="space-y-3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. საფულე და გადახდები ==================== -->
+  <section id="view-wallet" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <div>
+      <h1 class="text-2xl font-extrabold">საფულე, ბარათები და გადახდის მეთოდები</h1>
+      <p class="text-sm text-muted">მართეთ საბანკო ბარათები, Google Pay, Apple Pay და საბანკო რეკვიზიტები (IBAN)</p>
+    </div>
+
+    <!-- ბალანსის ბარათები -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="surface-card rounded-2xl p-5 border border-custom">
+        <div class="text-xs text-muted font-semibold mb-1">ხელმისაწვდომი ბალანსი</div>
+        <div id="wallet-balance" class="text-2xl font-extrabold text-blue-600">2,850.00 ₾</div>
+        <button onclick="app.openCheckout('საფულის ბალანსის შევსება', 500)" class="mt-3 text-xs font-bold text-blue-600 hover:underline">+ ბალანსის შევსება</button>
+      </div>
+      <div class="surface-card rounded-2xl p-5 border border-custom">
+        <div class="text-xs text-muted font-semibold mb-1">Escrow-ში დარეზერვებული</div>
+        <div id="wallet-escrow-held" class="text-2xl font-extrabold text-emerald-500">1,450.00 ₾</div>
+        <div class="mt-3 text-xs text-muted">თანხა ირიცხება აქტის დადასტურებისას</div>
+      </div>
+      <div class="surface-card rounded-2xl p-5 border border-custom">
+        <div class="text-xs text-muted font-semibold mb-1">სწრაფი გადახდის მეთოდები</div>
+        <div class="flex flex-wrap gap-2 mt-2">
+          <span class="px-2.5 py-1 rounded-lg surface-muted border border-custom text-xs font-bold">💳 VISA / MC</span>
+          <span class="px-2.5 py-1 rounded-lg surface-muted border border-custom text-xs font-bold">G Pay</span>
+          <span class="px-2.5 py-1 rounded-lg surface-muted border border-custom text-xs font-bold"> Pay</span>
+          <span class="px-2.5 py-1 rounded-lg surface-muted border border-custom text-xs font-bold">🏦 IBAN</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3D ვირტუალური ბარათის დამატება და შენახული ბარათები -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- ბარათის დამატება + 3D Flip Preview -->
+      <div class="lg:col-span-7 surface-card rounded-2xl p-6 border border-custom">
+        <h2 class="font-extrabold text-lg mb-4">ახალი საბანკო ბარათის დამატება</h2>
+
+        <!-- 3D Card Scene -->
+        <div class="card-scene max-w-sm mx-auto mb-6">
+          <div id="virtual-card" class="card-object brand-visa">
+            <!-- წინა მხარე -->
+            <div class="card-face card-face--front p-6 flex flex-col justify-between text-white shadow-xl">
+              <div class="flex items-center justify-between">
+                <div class="w-10 h-7 rounded-md bg-amber-300/90 border border-amber-200/60"></div>
+                <span id="card-brand-label" class="font-extrabold tracking-widest text-lg">VISA</span>
+              </div>
+              <div id="card-preview-number" class="font-mono text-xl tracking-widest my-2">
+                •••• •••• •••• ••••
+              </div>
+              <div class="flex items-end justify-between text-xs">
+                <div>
+                  <div class="opacity-70 text-[10px] uppercase">ბარათის მფლობელი</div>
+                  <div id="card-preview-holder" class="font-bold tracking-wider uppercase mt-0.5">GIORGI BERIDZE</div>
+                </div>
+                <div class="text-right">
+                  <div class="opacity-70 text-[10px] uppercase">ვადა</div>
+                  <div id="card-preview-expiry" class="font-mono font-bold mt-0.5">MM/YY</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- უკანა მხარე (CVV) -->
+            <div class="card-face card-face--back flex flex-col justify-between text-white shadow-xl py-6">
+              <div class="w-full h-10 bg-slate-900/90"></div>
+              <div class="px-6">
+                <div class="text-[10px] uppercase opacity-75 text-right mb-1">CVV / CVC კოდი</div>
+                <div class="bg-white text-slate-900 font-mono font-bold text-right px-3 py-2 rounded-md">
+                  <span id="card-preview-cvv">•••</span>
+                </div>
+              </div>
+              <div class="px-6 text-[11px] opacity-75">
+                ProTender PCI-DSS ტოკენიზებული დაცვა
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ბარათის ფორმა -->
+        <form onsubmit="app.saveNewCard(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-muted mb-1">ბარათის ნომერი</label>
+            <input id="new-card-number" oninput="app.handleCardInput()" maxlength="19" required type="text" placeholder="4532 0151 1283 0366" class="input-field w-full px-3.5 py-2.5 rounded-xl font-mono text-sm" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-muted mb-1">მფლობელის სახელი და გვარი (ლათინურად)</label>
+            <input id="new-card-holder" oninput="app.handleCardInput()" required type="text" placeholder="GIORGI BERIDZE" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm uppercase" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-muted mb-1">მოქმედების ვადა (MM/YY)</label>
+            <input id="new-card-expiry" oninput="app.handleCardInput()" maxlength="5" required type="text" placeholder="09/28" class="input-field w-full px-3.5 py-2.5 rounded-xl font-mono text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-muted mb-1">CVV კოდი</label>
+            <input id="new-card-cvv" onfocus="app.flipCard(true)" onblur="app.flipCard(false)" oninput="app.handleCardInput()" maxlength="3" required type="password" placeholder="123" class="input-field w-full px-3.5 py-2.5 rounded-xl font-mono text-sm" />
+          </div>
+          <div class="sm:col-span-2">
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition">
+              + ბარათის შენახვა
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- შენახული ბარათები და ტრანზაქციები -->
+      <div class="lg:col-span-5 space-y-6">
+        <div class="surface-card rounded-2xl p-6 border border-custom">
+          <h3 class="font-extrabold text-base mb-3">💳 შენახული ბარათები</h3>
+          <div id="saved-cards-list" class="space-y-2.5"></div>
+        </div>
+
+        <div class="surface-card rounded-2xl p-6 border border-custom">
+          <h3 class="font-extrabold text-base mb-3">📜 ბოლო ტრანზაქციები</h3>
+          <div id="transactions-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== მოდალები (MODALS) ==================== -->
+
+  <!-- 1. ავტორიზაციის მოდალი -->
+  <div id="modal-auth" class="modal-backdrop hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="surface-card w-full max-w-md rounded-2xl p-6 border border-custom shadow-2xl relative">
+      <button onclick="app.closeModal('modal-auth')" class="absolute top-4 right-4 text-muted hover:text-main text-xl font-bold">✕</button>
+
+      <h2 class="text-xl font-extrabold mb-1">ProTender.ge ავტორიზაცია</h2>
+      <p class="text-xs text-muted mb-4">შედით სისტემაში ან გამოიყენეთ 1-კლიკიანი დემო პროფილი</p>
+
+      <!-- დემო შესვლის ღილაკები -->
+      <div class="grid grid-cols-2 gap-2 mb-4">
+        <button onclick="app.demoLogin('client')" class="p-2.5 rounded-xl border border-blue-500/40 bg-blue-500/10 hover:bg-blue-500/20 text-left transition">
+          <div class="text-[11px] font-bold text-blue-500">დემო: დამკვეთი</div>
+          <div class="text-xs font-extrabold truncate">გიორგი (შპს ალფა)</div>
+        </button>
+        <button onclick="app.demoLogin('specialist')" class="p-2.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-left transition">
+          <div class="text-[11px] font-bold text-emerald-500">დემო: სპეციალისტი</div>
+          <div class="text-xs font-extrabold truncate">დავითი (IT ინჟინერი)</div>
+        </button>
+      </div>
+
+      <!-- ტაბები -->
+      <div class="flex border-b border-custom mb-4">
+        <button id="auth-tab-login" onclick="app.switchAuthTab('login')" class="flex-1 pb-2 text-sm font-bold border-b-2 border-blue-600 text-blue-600">შესვლა</button>
+        <button id="auth-tab-register" onclick="app.switchAuthTab('register')" class="flex-1 pb-2 text-sm font-bold border-b-2 border-transparent text-muted">რეგისტრაცია</button>
+      </div>
+
+      <!-- შესვლის ფორმა -->
+      <form id="login-form" onsubmit="app.handleLogin(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-muted mb-1">ელ-ფოსტა ან ტელეფონი</label>
+          <input id="login-email" required type="text" value="giorgi@alpha.ge" class="input-field w-full px-3.5 py-2 rounded-xl text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-muted mb-1">პაროლი</label>
+          <input id="login-password" required type="password" value="••••••••" class="input-field w-full px-3.5 py-2 rounded-xl text-sm" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition">
+          შესვლა
+        </button>
+      </form>
+
+      <!-- რეგისტრაციის ფორმა -->
+      <form id="register-form" onsubmit="app.handleRegister(event)" class="hidden space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-muted mb-1">სახელი და გვარი</label>
+          <input id="reg-name" required type="text" placeholder="მაგ: ნინო კვარაცხელია" class="input-field w-full px-3.5 py-2 rounded-xl text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-muted mb-1">როლი</label>
+            <select id="reg-role" class="input-field w-full px-3 py-2 rounded-xl text-sm">
+              <option value="client">დამკვეთი (B2B/B2C)</option>
+              <option value="specialist">სპეციალისტი / გუნდი</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-muted mb-1">კომპანია (არასავალდ.)</label>
+            <input id="reg-company" type="text" placeholder="შპს ..." class="input-field w-full px-3 py-2 rounded-xl text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-muted mb-1">ელ-ფოსტა</label>
+          <input id="reg-email" required type="email" placeholder="name@company.ge" class="input-field w-full px-3.5 py-2 rounded-xl text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-muted mb-1">პაროლი</label>
+          <input id="reg-password" required type="password" placeholder="მინიმუმ 6 სიმბოლო" class="input-field w-full px-3.5 py-2 rounded-xl text-sm" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition">
+          ანგარიშის შექმნა
+        </button>
+      </form>
+
+      <!-- სოციალური ავტორიზაცია -->
+      <div class="mt-4 pt-4 border-t border-custom grid grid-cols-2 gap-2">
+        <button onclick="app.socialLogin('Google')" class="py-2 px-3 rounded-xl border border-custom surface-muted hover:opacity-80 text-xs font-bold flex items-center justify-center gap-1.5">
+          <span>G</span> Google-ით შესვლა
+        </button>
+        <button onclick="app.socialLogin('Apple')" class="py-2 px-3 rounded-xl border border-custom surface-muted hover:opacity-80 text-xs font-bold flex items-center justify-center gap-1.5">
+          <span></span> Apple-ით შესვლა
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. განცხადების დამატების + AI ტენდერ-კონსტრუქტორის მოდალი -->
+  <div id="modal-post" class="modal-backdrop hidden fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="surface-card w-full max-w-2xl rounded-2xl p-6 border border-custom shadow-2xl relative my-8">
+      <button onclick="app.closeModal('modal-post')" class="absolute top-4 right-4 text-muted hover:text-main text-xl font-bold">✕</button>
+
+      <h2 class="text-xl font-extrabold mb-1">ახალი პროექტის ან დავალების განთავსება</h2>
+      <p class="text-xs text-muted mb-4">გამოიყენეთ AI კონსტრუქტორი ტექნიკური დავალების ავტომატურად შესადგენად</p>
+
+      <!-- AI ტენდერ-კონსტრუქტორის ბლოკი -->
+      <div class="p-4 rounded-xl bg-indigo-500/10 border border-indigo-500/30 mb-4">
+        <label class="block text-xs font-extrabold text-indigo-500 mb-1.5">✨ AI ტენდერ-კონსტრუქტორი (აღწერეთ მოკლედ რა გჭირდებათ)</label>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="ai-prompt" type="text" placeholder="მაგ: 120 კვ.მ ოფისში Wi-Fi-ს და 15 კომპიუტერის ქსელის გამართვა" class="input-field flex-1 px-3.5 py-2 rounded-xl text-sm" />
+          <button type="button" onclick="app.generateAITender()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold whitespace-nowrap transition">
+            ✨ ტექ-დავალების გენერაცია
+          </button>
+        </div>
+      </div>
+
+      <form onsubmit="app.submitNewJob(event)" class="space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-muted mb-1">ტიპი</label>
+            <select id="post-type" class="input-field w-full px-3 py-2 rounded-xl text-sm">
+              <option value="task">⚡ სწრაფი დავალება</option>
+              <option value="tender">📋 B2B ტენდერი</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-muted mb-1">კატეგორია</label>
+            <select id="post-category" class="input-field w-full px-3 py-2 rounded-xl text-sm">
+              <option value="networks">ქსელები და Wi-Fi</option>
+              <option value="office-it">საოფისე IT</option>
+              <option value="security">კამერები / უსაფრთხოება</option>
+              <option value="electrical">ელექტროობა</option>
+              <option value="repair">ტექნიკის შეკეთება</option>
+              <option value="web-1c">ვები და 1C</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-muted mb-1">ქალაქი</label>
+            <select id="post-city" class="input-field w-full px-3 py-2 rounded-xl text-sm">
+              <option value="თბილისი">თბილისი</option>
+              <option value="ბათუმი">ბათუმი</option>
+              <option value="ქუთაისი">ქუთაისი</option>
+              <option value="დისტანციური">დისტანციური</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-muted mb-1">განცხადების სათაური</label>
+            <input id="post-title" required type="text" placeholder="მაგ: ოფისის ქსელის მონტაჟი და სერვერის კონფიგურაცია" class="input-field w-full px-3.5 py-2 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-muted mb-1">ბიუჯეტი (₾)</label>
+            <input id="post-budget" required type="number" min="20" placeholder="850" class="input-field w-full px-3.5 py-2 rounded-xl text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-muted mb-1">დეტალური ტექნიკური აღწერა</label>
+          <textarea id="post-desc" rows="4" required placeholder="აღწერეთ სამუშაოს მოცულობა, ვადები და მოთხოვნები..." class="input-field w-full px-3.5 py-2 rounded-xl text-sm"></textarea>
+        </div>
+
+        <div class="flex flex-wrap gap-4 pt-1">
+          <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer">
+            <input id="post-escrow" type="checkbox" checked class="w-4 h-4 rounded text-blue-600" />
+            <span>🛡️ უსაფრთხო Escrow გადახდა</span>
+          </label>
+          <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer">
+            <input id="post-video" type="checkbox" checked class="w-4 h-4 rounded text-blue-600" />
+            <span>📹 3-წუთიანი ვიდეო-დიაგნოსტიკის დაშვება</span>
+          </label>
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="app.closeModal('modal-post')" class="px-4 py-2.5 rounded-xl border border-custom text-sm font-bold">გაუქმება</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold">გამოქვეყნება</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. განცხადების დეტალების და Bidding / Squads მოდალი -->
+  <div id="modal-detail" class="modal-backdrop hidden fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="surface-card w-full max-w-3xl rounded-2xl p-6 border border-custom shadow-2xl relative my-8">
+      <button onclick="app.closeModal('modal-detail')" class="absolute top-4 right-4 text-muted hover:text-main text-xl font-bold">✕</button>
+      <div id="detail-content"></div>
+    </div>
+  </div>
+
+  <!-- 4. მულტი-მეთოდური გადახდის (Checkout) მოდალი -->
+  <div id="modal-checkout" class="modal-backdrop hidden fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="surface-card w-full max-w-lg rounded-2xl p-6 border border-custom shadow-2xl relative my-8">
+      <button onclick="app.closeModal('modal-checkout')" class="absolute top-4 right-4 text-muted hover:text-main text-xl font-bold">✕</button>
+
+      <div class="flex items-center gap-2 text-emerald-500 text-xs font-bold mb-1">
+        <span>🛡️ ProTender Escrow დაცული გადახდა</span>
+      </div>
+      <h2 id="checkout-title" class="text-lg font-extrabold">გადახდის დადასტურება</h2>
+      <div class="mt-2 mb-4 p-3 rounded-xl surface-muted border border-custom flex items-center justify-between">
+        <span class="text-xs text-muted font-semibold">გადასახდელი თანხა:</span>
+        <span id="checkout-amount" class="text-xl font-extrabold text-blue-600">0.00 ₾</span>
+      </div>
+
+      <!-- გადახდის მეთოდის ტაბები -->
+      <div id="checkout-method-tabs" class="grid grid-cols-4 gap-1.5 mb-4">
+        <button onclick="app.selectCheckoutMethod('card')" data-method="card" class="checkout-tab active py-2 px-2 rounded-xl border text-xs font-bold text-center transition">
+          💳 ბარათი
+        </button>
+        <button onclick="app.selectCheckoutMethod('gpay')" data-method="gpay" class="checkout-tab py-2 px-2 rounded-xl border text-xs font-bold text-center transition">
+          G Pay
+        </button>
+        <button onclick="app.selectCheckoutMethod('applepay')" data-method="applepay" class="checkout-tab py-2 px-2 rounded-xl border text-xs font-bold text-center transition">
+           Pay
+        </button>
+        <button onclick="app.selectCheckoutMethod('iban')" data-method="iban" class="checkout-tab py-2 px-2 rounded-xl border text-xs font-bold text-center transition">
+          🏦 IBAN
+        </button>
+      </div>
+
+      <div id="checkout-body"></div>
+    </div>
+  </div>
+
+  <!-- 5. SOS გადაუდებელი ტექ-დახმარების მოდალი -->
+  <div id="modal-sos" class="modal-backdrop hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="surface-card w-full max-w-md rounded-2xl p-6 border border-red-500/40 shadow-2xl relative text-center">
+      <button onclick="app.closeModal('modal-sos')" class="absolute top-4 right-4 text-muted hover:text-main text-xl font-bold">✕</button>
+
+      <!-- რადარის ანიმაცია -->
+      <div class="relative w-20 h-20 mx-auto mb-4 flex items-center justify-center">
+        <span class="radar-ring"></span>
+        <span class="radar-ring" style="animation-delay: 0.7s"></span>
+        <div class="w-12 h-12 rounded-full bg-red-600 text-white flex items-center justify-center text-xl shadow-lg relative z-10">
+          🔥
+        </div>
+      </div>
+
+      <h2 class="text-xl font-extrabold text-red-500 mb-1">SOS ტექ-დახმარება (60 წუთში)</h2>
+      <p class="text-xs text-muted mb-4">უახლოესი თავისუფალი ინჟინერი გამოცხადდება ოფისში გადაუდებელი ხარვეზის აღმოსაფხვრელად</p>
+
+      <div class="space-y-3 text-left mb-4">
+        <div>
+          <label class="block text-xs font-bold text-muted mb-1">პრობლემის ტიპი</label>
+          <select id="sos-issue" class="input-field w-full px-3.5 py-2 rounded-xl text-sm">
+            <option value="ოფისში სრულად გაითიშა ინტერნეტი / ქსელი">ოფისში სრულად გაითიშა ინტერნეტი / ქსელი</option>
+            <option value="სერვერის ან მთავარი როუტერის ავარიული გაჩერება">სერვერის ან მთავარი როუტერის ავარიული გაჩერება</option>
+            <option value="სალარო აპარატის / 1C ბაზის კრიტიკული შეფერხება">სალარო აპარატის / 1C ბაზის კრიტიკული შეფერხება</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-muted mb-1">მისამართი</label>
+          <input id="sos-address" type="text" value="თბილისი, ი. ჭავჭავაძის გამზ. 37" class="input-field w-full px-3.5 py-2 rounded-xl text-sm" />
+        </div>
+      </div>
+
+      <div id="sos-status-box" class="hidden p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-500 font-bold mb-4"></div>
+
+      <button onclick="app.dispatchSOS()" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-sm shadow-lg transition">
+        🚨 ინჟინრის გამოძახება (ფიქსირებული 90 ₾)
+      </button>
+    </div>
+  </div>
+
+  <!-- 6. 3-წუთიანი Live ვიდეო-დიაგნოსტიკის მოდალი -->
+  <div id="modal-video" class="modal-backdrop hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="surface-card w-full max-w-lg rounded-2xl p-5 border border-custom shadow-2xl relative">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping"></span>
+          <span class="text-xs font-extrabold">Live ვიდეო-დიაგნოსტიკა (Triage)</span>
+        </div>
+        <span id="video-timer" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white font-mono text-xs font-bold">03:00</span>
+      </div>
+
+      <div class="rounded-2xl bg-slate-900 text-white h-64 flex flex-col items-center justify-center relative overflow-hidden mb-4">
+        <div class="w-20 h-20 rounded-full bg-blue-600/30 border-2 border-blue-400 flex items-center justify-center text-3xl mb-2">
+          👨‍💻
+        </div>
+        <div id="video-engineer-name" class="font-bold text-base">დავით კაპანაძე — ქსელის ინჟინერი</div>
+        <div class="text-xs text-slate-300 mt-1">აჩვენეთ კამერით საკომუნიკაციო კარადა ან სამუშაო სივრცე</div>
+
+        <!-- მომხმარებლის მინი ფანჯარა -->
+        <div class="absolute bottom-3 right-3 w-24 h-16 rounded-xl bg-slate-800 border border-slate-600 flex items-center justify-center text-[11px] text-slate-300">
+          თქვენი კამერა
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex gap-2">
+          <button id="video-mic-btn" onclick="app.toggleVideoControl('mic')" class="px-3 py-2 rounded-xl surface-muted border border-custom text-xs font-bold">🎙️ მიკროფონი</button>
+          <button id="video-cam-btn" onclick="app.toggleVideoControl('cam')" class="px-3 py-2 rounded-xl surface-muted border border-custom text-xs font-bold">📷 კამერა</button>
+        </div>
+        <button onclick="app.endVideoTriage()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold">
+          ზარის დასრულება
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast შეტყობინებების კონტეინერი -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
